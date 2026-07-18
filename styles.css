@@ -1,0 +1,1152 @@
+/* SYSTEM-WIDE APP LAYOUT RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Roboto, "Noto Sans CJK JP", sans-serif;
+    background-color: #000;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* APP FRAME MODEL (Perfectly mimics Mobile viewport on desktop, responsive native execution on mobile) */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+    max-height: 920px;
+    background-color: #FAF8F5;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FIXED GLOBAL HEADERS */
+.app-header {
+    background-color: #FFF;
+    border-bottom: 1px solid #E5E5E5;
+    padding: 12px 16px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    z-index: 99;
+}
+
+.header-brand-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.header-logo-text {
+    font-size: 19px;
+    font-weight: 900;
+    color: #000;
+    letter-spacing: -0.5px;
+}
+
+.header-logo-text span {
+    background-color: #A61D24;
+    color: #FFF;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 15px;
+    margin-right: 4px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bell-icon-wrapper {
+    position: relative;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.bell-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: #A61D24;
+    color: #FFF;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    border-radius: 10px;
+    border: 1.5px solid #FFF;
+}
+
+.hamburger-menu {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* SEGMENT TOGGLE CONTROLS FOR SUBS */
+.header-segment-nav {
+    display: flex;
+    width: 100%;
+    background-color: #F0F0F0;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.segment-btn {
+    flex: 1;
+    text-align: center;
+    padding: 7px 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: #666;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.segment-btn.active {
+    background-color: #A61D24;
+    color: #FFF;
+}
+
+/* MAIN CONTENT AREA CONTAINER */
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* HIDE/SHOW LOGIC FOR APP TAB PANELS */
+.tab-panel {
+    display: none;
+    padding-bottom: 30px;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.sub-tab-panel {
+    display: none;
+}
+
+.sub-tab-panel.active {
+    display: block;
+}
+
+/* =========================================
+   HOME TAB COMPONENT STYLING
+   ========================================= */
+.banner-carousel {
+    width: 100%;
+    padding: 12px;
+}
+
+.hawaii-banner {
+    background: linear-gradient(135deg, #FF4E50, #F9D423);
+    border-radius: 12px;
+    padding: 20px 16px;
+    color: #FFF;
+    box-shadow: 0 4px 15px rgba(249, 212, 35, 0.3);
+}
+
+.hawaii-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.hawaii-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-bottom: 12px;
+}
+
+.hawaii-footer {
+    font-size: 11px;
+    background-color: rgba(0,0,0,0.15);
+    padding: 6px 10px;
+    border-radius: 6px;
+    line-height: 1.4;
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 12px 12px 12px;
+}
+
+.promo-card {
+    border-radius: 12px;
+    padding: 16px;
+    color: #FFF;
+}
+
+.slider-contest {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.badge-tag {
+    display: inline-block;
+    background-color: #FFF;
+    color: #11998e;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.hashtag-hint {
+    font-size: 11px;
+    margin-top: 8px;
+    background-color: rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.sloppy-ice {
+    background: linear-gradient(135deg, #02c39a, #0077b6);
+    position: relative;
+}
+
+.sloppy-header {
+    font-size: 11px;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.popping-text {
+    position: absolute;
+    right: 15px;
+    bottom: 10px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+    color: #F9D423;
+}
+
+/* STATUS / RANK AREA */
+.status-section {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rank-up-box {
+    background: linear-gradient(135deg, #2c3e50, #000000);
+    border-radius: 12px;
+    padding: 16px;
+    color: #FFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.rank-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rank-text span {
+    color: #E6B422;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0 4px;
+}
+
+.rank-text strong {
+    font-size: 18px;
+    color: #E6B422;
+}
+
+.arrow-hint {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.rank-medal {
+    width: 55px;
+    height: 55px;
+}
+
+.action-trigger {
+    background-color: #FFF;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.action-trigger.gold-border {
+    border: 2px solid #D4AF37;
+    color: #9A7B1C;
+}
+
+.action-trigger.blue-border {
+    border: 2px solid #4A90E2;
+    color: #2D68C4;
+}
+
+/* STORES SECTION LISTS */
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+    padding: 16px 12px 6px 12px;
+    color: #111;
+}
+
+.store-quick-list, .store-nearby-list {
+    background-color: #FFF;
+    margin: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #E5E5E5;
+    overflow: hidden;
+}
+
+.store-quick-item, .store-nearby-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.store-quick-item:last-child, .store-nearby-item:last-child {
+    border-bottom: none;
+}
+
+.store-quick-item .name, .store-nearby-item .name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.store-nearby-item .info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.store-nearby-item .dist {
+    font-size: 12px;
+    color: #777;
+}
+
+.btn-reserve-quick {
+    background-color: #A61D24;
+    color: #FFF;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* GENERAL ARTICLES & EXTRA CONTENT */
+.article-list {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.grand-menu-banner {
+    background: linear-gradient(45deg, #BA0009, #330002);
+    border-radius: 12px;
+    padding: 20px 16px;
+    color: #FFF;
+    text-align: center;
+}
+
+.grand-menu-banner h3 {
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.grand-menu-banner h2 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #F9D423;
+    margin-bottom: 10px;
+}
+
+.action-lbl {
+    font-size: 12px;
+    border: 1px solid #FFF;
+    padding: 4px 12px;
+    border-radius: 15px;
+    display: inline-block;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.info-card {
+    background-color: #FFF;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #E5E5E5;
+}
+
+.info-card.horizontal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-card .txt {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.img-placeholder.meat {
+    width: 60px;
+    height: 60px;
+    background-color: #F0E0D0;
+    border-radius: 8px;
+    position: relative;
+}
+
+.img-placeholder.meat::after {
+    content: "🥩";
+    font-size: 30px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.info-card.island {
+    background: linear-gradient(135deg, #FFF6E5, #FFDEC0);
+    text-align: center;
+}
+
+.info-card.island small {
+    display: block;
+    color: #666;
+    margin-top: 4px;
+}
+
+.download-btn {
+    margin-top: 12px;
+    background-color: #E28743;
+    color: #FFF;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* =========================================
+   COUPON TAB COMPONENT STYLING
+   ========================================= */
+.coupon-code-container {
+    padding: 12px;
+}
+
+.coupon-code-bar {
+    background-color: #FFF;
+    border: 2px solid #BA0009;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 10px;
+}
+
+.coupon-code-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    color: #333;
+}
+
+.coupon-rules-box {
+    background-color: #BA0009;
+    color: #FFF;
+    margin: 0 12px 16px 12px;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.coupon-rules-box h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.coupon-rules-box ul {
+    list-style: none;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.coupons-scroll-list {
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coupon-item-card {
+    background-color: #FFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #E5E5E5;
+}
+
+.coupon-badge-header {
+    padding: 14px;
+    color: #FFF;
+}
+
+.coupon-badge-header.red-theme {
+    background-color: #BA0009;
+}
+
+.badge-main {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.badge-sub {
+    font-size: 10px;
+    opacity: 0.9;
+    line-height: 1.3;
+}
+
+.coupon-body {
+    padding: 16px;
+    text-align: center;
+}
+
+.coupon-body h2 {
+    font-size: 17px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 14px;
+}
+
+.use-coupon-btn {
+    background-color: #BA0009;
+    color: #FFF;
+    border: none;
+    width: 85%;
+    padding: 12px 0;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(186,0,9,0.2);
+}
+
+.valid-date {
+    font-size: 12px;
+    font-weight: bold;
+    color: #222;
+    margin: 12px 0;
+}
+
+.coupon-footer-notes {
+    border-top: 1px dashed #DDD;
+    padding-top: 10px;
+    text-align: left;
+    font-size: 11px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.coupon-badge-header.birthday-theme {
+    background: linear-gradient(135deg, #EC4899, #F43F5E);
+    text-align: center;
+}
+
+.birthday-title {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.birthday-amount {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.note-heading {
+    background-color: #333;
+    color: #FFF;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.detail-link {
+    float: right;
+    color: #666;
+    text-decoration: underline;
+}
+
+.coupon-badge-header.police-rank-theme {
+    background: linear-gradient(135deg, #4682B4, #203A43);
+}
+
+.rank-dept {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.rank-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 2px 0;
+}
+
+.rank-benefit {
+    font-size: 14px;
+    color: #F9D423;
+    font-weight: bold;
+}
+
+/* =========================================
+   POLICE TAB DESIGN (THE 50% SCANNER CARD)
+   ========================================= */
+.police-spec-mode {
+    background: linear-gradient(180deg, #1C1C1C 0%, #0D0D0D 100%);
+    min-height: 100%;
+    padding: 20px 16px;
+    position: relative;
+}
+
+.police-tape-bg {
+    position: absolute;
+    top: 60px;
+    left: -20px;
+    width: 120%;
+    height: 35px;
+    background-color: #E6B422;
+    transform: rotate(-5deg);
+    z-index: 1;
+    opacity: 0.25;
+}
+
+.police-header-brand {
+    text-align: center;
+    color: #FFF;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.police-star-icon {
+    margin-bottom: 4px;
+}
+
+.police-header-brand h1 {
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.barcode-white-card {
+    background-color: #FFF;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.scan-instruction {
+    font-size: 11px;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.real-barcode-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+#barcodeCanvas {
+    width: 100%;
+    max-width: 320px;
+    height: 75px;
+    display: block;
+}
+
+.barcode-digits {
+    font-size: 15px;
+    letter-spacing: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    margin-top: 6px;
+    color: #000;
+}
+
+.rank-metallic-plate {
+    background: linear-gradient(135deg, #B5B5B5 0%, #E8E8E8 25%, #8E8E8E 50%, #D6D6D6 75%, #A3A3A3 100%);
+    padding: 3px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.plate-inner {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E6E6E6 100%);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid #777;
+}
+
+.sub-dept {
+    font-size: 10px;
+    font-weight: bold;
+    color: #444;
+    letter-spacing: 0.5px;
+}
+
+.main-rank {
+    font-size: 18px;
+    color: #111;
+    margin-top: 2px;
+}
+
+.main-rank strong {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.plate-divider {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    margin: 8px 0;
+}
+
+.discount-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.discount-display .prefix {
+    font-size: 12px;
+    font-weight: bold;
+    color: #222;
+    margin-right: 6px;
+}
+
+.discount-display .num {
+    font-size: 64px;
+    font-weight: 900;
+    color: #000;
+    line-height: 1;
+    font-family: 'Arial Black', Impact, sans-serif;
+}
+
+.discount-display .suffix {
+    font-size: 24px;
+    font-weight: 900;
+    color: #000;
+    margin-left: 2px;
+}
+
+.live-countdown-box {
+    background-color: #FFF;
+    border-radius: 6px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.live-countdown-box .lbl {
+    font-size: 12px;
+    color: #444;
+}
+
+.timer-digits {
+    font-size: 16px;
+    font-weight: bold;
+    font-family: monospace;
+    color: #222;
+}
+
+.police-footer-warning {
+    text-align: center;
+    color: #FFF;
+    position: relative;
+    z-index: 2;
+}
+
+.police-footer-warning h3 {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.danger-highlight {
+    color: #FF4D4D;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+/* =========================================
+   RESERVATION STATUS TAB STYLING
+   ========================================= */
+.empty-state-msg {
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.empty-state-msg .main-msg {
+    font-size: 15px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.empty-state-msg .sub-msg {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.epark-hint {
+    font-size: 12px;
+    color: #333;
+}
+
+.epark-hint a {
+    color: #4A90E2;
+    text-decoration: underline;
+}
+
+.history-list-container {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-card {
+    background-color: #FFF;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #E5E5E5;
+}
+
+.history-card.yellow-tint {
+    background-color: #FFFDF0;
+    border-color: #E2D0A3;
+}
+
+.history-card .timestamp {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.history-card h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hours-details {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.special-hours-lbl {
+    font-weight: bold;
+    margin-top: 6px;
+    color: #222;
+}
+
+.closed-alert-bar {
+    background-color: #F5F5F5;
+    color: #555;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.card-action-row {
+    display: flex;
+    gap: 10px;
+}
+
+.card-action-row button {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-disabled {
+    background-color: #E0E0E0;
+    color: #A0A0A0;
+    cursor: not-allowed !important;
+}
+
+.btn-action-red {
+    background-color: #BA0009;
+    color: #FFF;
+}
+
+/* =========================================
+   STORE SEARCH COMPONENT STYLING
+   ========================================= */
+.search-sticky-header {
+    background-color: #FFF;
+    padding: 10px 12px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.search-input-box {
+    background-color: #F0F0F0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+    border: 1px solid #DDD;
+}
+
+.search-input-box input {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.mock-map-container {
+    width: 100%;
+    height: calc(100vh - 180px);
+    position: relative;
+    background-color: #AADAFF;
+}
+
+.map-floating-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #FFF;
+    color: #333;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.map-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-attribution {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #444;
+    background-color: rgba(255,255,255,0.7);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.store-search-list-view {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.list-store-card {
+    background-color: #FFF;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #E5E5E5;
+    position: relative;
+}
+
+.card-meta {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 60px;
+}
+
+.distance-badge {
+    font-size: 15px;
+    font-weight: bold;
+    color: #111;
+    display: block;
+}
+
+.distance-badge small {
+    font-size: 10px;
+    color: #666;
+    display: block;
+}
+
+.card-main-body {
+    margin-left: 70px;
+    margin-bottom: 12px;
+}
+
+.card-main-body h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.hours-line {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.special-tag {
+    font-size: 11px;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION CONTROLS FRAME
+   ========================================= */
+.app-navigation {
+    height: 68px;
+    background-color: #FFF;
+    border-top: 1px solid #E5E5E5;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.nav-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+    height: 100%;
+    cursor: pointer;
+    color: #777;
+    transition: color 0.2s;
+}
+
+.nav-tab-btn.active {
+    color: #BA0009;
+}
+
+.nav-tab-btn .icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.nav-tab-btn .lbl {
+    font-size: 9px;
+    font-weight: bold;
+}
+
+/* CENTER EXTENDED BADGE BUTTON */
+.police-badge-center-glow {
+    position: relative;
+    overflow: visible;
+}
+
+.shield-badge-wrapper {
+    position: absolute;
+    top: -24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 72px;
+}
+
+.shield-svg-graphic {
+    width: 54px;
+    height: 54px;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+
+.badge-overlay-text {
+    font-size: 9px;
+    font-weight: bold;
+    color: #7A6014;
+    margin-top: 2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.nav-tab-btn.active .badge-overlay-text {
+    color: #BA0009;
+}

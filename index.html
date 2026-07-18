@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>焼肉きんぐ 公式アプリ 公式復刻版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- TOP HEADER BAR -->
+        <header class="app-header" id="appHeader">
+            <!-- Content dynamic via JS based on active tab -->
+        </header>
+
+        <!-- MAIN SCROLLABLE CONTENT AREA -->
+        <main class="app-content" id="appContent">
+            
+            <!-- HOME TAB -->
+            <section id="tab-home" class="tab-panel active">
+                <!-- Hawaii Fair Top Banner Carousel Mock -->
+                <div class="banner-carousel">
+                    <div class="banner-slide">
+                        <div class="hawaii-banner">
+                            <div class="hawaii-title">ハワイフェア 開催記念 キャンペーン！</div>
+                            <div class="hawaii-subtitle">Yakiniku King Hawaii Fair</div>
+                            <div class="hawaii-footer">アプリでスタンプを集めると きんぐのハワイフェアオリジナルグッズがもらえる！</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Feature Banner Grids -->
+                <div class="promo-grid">
+                    <div class="promo-card slider-contest">
+                        <div class="badge-tag">自由にはさんで！</div>
+                        <h4>#オリジナルきんぐスライダー コンテスト</h4>
+                        <p class="hashtag-hint">#きんぐで自由研究 をつけてInstagram・Xに投稿しよう！</p>
+                    </div>
+                    
+                    <div class="promo-card sloppy-ice">
+                        <div class="sloppy-header">ぐるぐるまぜてね</div>
+                        <h4>きんぐスロッピー 〜パチパチパニック！〜</h4>
+                        <div class="popping-text">Popping Panic!</div>
+                    </div>
+                </div>
+
+                <!-- User Rank & Status Section -->
+                <div class="status-section">
+                    <div class="rank-up-box" onclick="switchTab('police')">
+                        <div class="rank-text">
+                            あと <span>1</span> 回ご来店で<br>
+                            <strong>階級UP!</strong> <span class="arrow-hint">&gt;ポリス手帳を見る</span>
+                        </div>
+                        <div class="rank-medal">
+                            <svg viewBox="0 0 100 100" class="gold-star">
+                                <polygon points="50,5 64,36 98,36 70,57 81,91 50,70 19,91 30,57 2,36 36,36" fill="#E6B422" stroke="#FFF" stroke-width="2"/>
+                                <circle cx="50" cy="53" r="12" fill="#FFF"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="action-trigger gold-border">
+                        <span class="icon">🎁</span> 交換可能なアイテムがあります
+                    </div>
+                    <div class="action-trigger blue-border">
+                        <span class="icon">🎫</span> 利用可能なクーポンがあります
+                    </div>
+                </div>
+
+                <!-- Favorite Stores List -->
+                <div class="section-title">お気に入り店舗</div>
+                <div class="store-quick-list">
+                    <div class="store-quick-item">
+                        <span class="name">若松大鳥居店</span>
+                        <button class="btn-reserve-quick" onclick="switchTab('reserve')">予約</button>
+                    </div>
+                    <div class="store-quick-item">
+                        <span class="name">中目黒店</span>
+                        <button class="btn-reserve-quick" onclick="switchTab('reserve')">予約</button>
+                    </div>
+                    <div class="store-quick-item">
+                        <span class="name">新宿西口大ガード店</span>
+                        <button class="btn-reserve-quick" onclick="switchTab('reserve')">予約</button>
+                    </div>
+                </div>
+
+                <!-- Nearby Stores List -->
+                <div class="section-title">近隣の店舗</div>
+                <div class="store-nearby-list">
+                    <div class="store-nearby-item">
+                        <div class="info">
+                            <span class="name">若松大鳥居店</span>
+                            <span class="dist">1.4km</span>
+                        </div>
+                        <button class="btn-reserve-quick">予約</button>
+                    </div>
+                    <div class="store-nearby-item">
+                        <div class="info">
+                            <span class="name">八幡西店</span>
+                            <span class="dist">4.5km</span>
+                        </div>
+                        <button class="btn-reserve-quick">予約</button>
+                    </div>
+                    <div class="store-nearby-item">
+                        <div class="info">
+                            <span class="name">北九州黒崎店</span>
+                            <span class="dist">5.9km</span>
+                        </div>
+                        <button class="btn-reserve-quick">予約</button>
+                    </div>
+                </div>
+
+                <!-- Article Banners -->
+                <div class="article-list">
+                    <div class="grand-menu-banner">
+                        <h3>新グランドメニュー記念</h3>
+                        <h2>きんぐの大抽選会</h2>
+                        <span class="action-lbl">獲得した抽選券を見る！ &gt;</span>
+                    </div>
+                    <div class="info-card horizontal">
+                        <div class="txt">美味しい食べ方</div>
+                        <div class="img-placeholder meat"></div>
+                    </div>
+                    <div class="info-card island">
+                        <div class="txt">おなかがぐーぐーアイランド<br><small>オリジナル待受を手に入れよう！</small></div>
+                        <div class="download-btn">↓ ダウンロードはこちら</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COUPON TAB -->
+            <section id="tab-coupon" class="tab-panel">
+                <div class="coupon-code-container">
+                    <div class="coupon-code-bar">
+                        <span class="ticket-icon">🎟️</span>
+                        <input type="text" placeholder="クーポンコードを入力する" readonly>
+                    </div>
+                </div>
+
+                <div class="coupon-rules-box">
+                    <h3>クーポン利用条件</h3>
+                    <ul>
+                        <li>※クーポンは1会計につき1枚ご利用いただけます</li>
+                        <li>※個別会計での複数枚利用はできません</li>
+                        <li>※クーポン利用後は2時間、一部を除きほかのクーポンをご利用いただけません</li>
+                    </ul>
+                </div>
+
+                <!-- Coupon Cards List -->
+                <div class="coupons-scroll-list">
+                    <!-- Coupon 1 -->
+                    <div class="coupon-item-card">
+                        <div class="coupon-badge-header red-theme">
+                            <div class="badge-main">キャンペーントミカ「焼肉きんぐバス」プレゼントキャンペーン</div>
+                            <div class="badge-sub">同伴の小学生以下のお子様対象。お会計時にこの画面を店員にご提示ください。</div>
+                        </div>
+                        <div class="coupon-body">
+                            <h2>キャンペーントミカ2026引換券</h2>
+                            <button class="use-coupon-btn">クーポンを使う</button>
+                            <div class="valid-date">2026年07月31日(金)23:59まで有効</div>
+                            <div class="coupon-footer-notes">
+                                <p>※小学生以下のお子様に限ります</p>
+                                <p>※食べ放題コースご注文のお客様が対象となります</p>
+                                <p>※他の割引券と併用いただけます</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon 2 -->
+                    <div class="coupon-item-card">
+                        <div class="coupon-badge-header birthday-theme">
+                            <div class="birthday-title">誕生日クーポン</div>
+                            <div class="birthday-amount">10%割引</div>
+                        </div>
+                        <div class="coupon-body">
+                            <h2>お誕生日特別クーポン</h2>
+                            <button class="use-coupon-btn">クーポンを使う</button>
+                            <div class="valid-date">2026年08月02日(日)23:59まで有効</div>
+                            <div class="coupon-footer-notes">
+                                <span class="note-heading">注意事項</span> <span class="detail-link">詳細</span>
+                                <p>※本券は1組様1回1枚ご利用いただけます</p>
+                                <p>※他の割引券・特典との併用はできません</p>
+                                <p>※株主様ご優待券（電子チケット）との併用は可能です</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon 3 -->
+                    <div class="coupon-item-card">
+                        <div class="coupon-badge-header police-rank-theme">
+                            <div class="rank-dept">YAKINIKU KING POLICE DEPARTMENT</div>
+                            <div class="rank-name">👑 YKPD 巡査長</div>
+                            <div class="rank-benefit">ソフトドリンク飲み放題 半額</div>
+                        </div>
+                        <div class="coupon-body">
+                            <h2>巡査長 ソフトドリンク半額</h2>
+                            <button class="use-coupon-btn">クーポンを使う</button>
+                            <div class="valid-date">2026年11月12日(木)23:59まで有効</div>
+                            <div class="coupon-footer-notes">
+                                <span class="note-heading">注意事項</span> <span class="detail-link">詳細</span>
+                                <p>ソフトドリンク飲み放題が嬉しい半額！！お食事と一緒にお楽しみください。</p>
+                                <p style="margin-top:5px;">※ランチタイムではご利用いただけません</p>
+                                <p>※食べ放題コースのみご利用いただけます</p>
+                                <p>※ソフトドリンク飲み放題を半額でご利用いただけます</p>
+                                <p>※グループ全員対象となります（小学生は対象外）</p>
+                                <p>※本券は1組様1回1枚ご利用いただけます</p>
+                                <p>※他の割引券・特典との併用はできません</p>
+                                <p>※株主様ご優待券（電子チケット）との併用は可能です</p>
+                                <p>※お会計時にクーポン画面をレジにてご提示ください</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- POLICE OVERLAY / TAB (THE HIGH VALUE 50% OFF SCANNER) -->
+            <section id="tab-police" class="tab-panel police-spec-mode">
+                <div class="police-tape-bg"></div>
+                <div class="police-header-brand">
+                    <div class="police-star-icon">
+                        <svg viewBox="0 0 24 24" width="45" height="45">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#E6B422" stroke="#FFF" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <h1>YAKINIKU POLICE</h1>
+                </div>
+
+                <!-- Scan Barcode Container (CRITICAL FOR ASSIGNMENT VERIFICATION) -->
+                <div class="barcode-white-card">
+                    <p class="scan-instruction">お会計時に会員バーコードを提示してください</p>
+                    
+                    <!-- HIGH FIDELITY SCANNING BARCODE CANVAS -->
+                    <div class="real-barcode-container">
+                        <canvas id="barcodeCanvas"></canvas>
+                    </div>
+                    
+                    <div class="barcode-digits">0047-5368-2001</div>
+                </div>
+
+                <!-- Gold/Silver Premium Plate -->
+                <div class="rank-metallic-plate">
+                    <div class="plate-inner">
+                        <div class="sub-dept">YAKINIKU KING POLICE DEPARTMENT</div>
+                        <div class="main-rank">
+                            <span class="logo-mini">🦁</span> YKPD <strong>警視監</strong>
+                        </div>
+                        <hr class="plate-divider">
+                        <div class="discount-display">
+                            <span class="prefix">税込会計総額より</span>
+                            <span class="num">50</span>
+                            <span class="suffix">%OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Live Countdown Timer Box -->
+                <div class="live-countdown-box">
+                    <span class="clock-icon">⏱️</span>
+                    <span class="lbl">残り時間</span>
+                    <span id="countdown-timer-str" class="timer-digits">22:25:50</span>
+                </div>
+
+                <div class="police-footer-warning">
+                    <h3>警視監 50%OFF</h3>
+                    <p class="danger-highlight">※有人レジのみでご利用いただけます</p>
+                </div>
+            </section>
+
+            <!-- RESERVATION STATUS TAB -->
+            <section id="tab-reserve" class="tab-panel">
+                <!-- Sub Tab Content Views -->
+                <div id="sub-panel-reserve-active" class="sub-tab-panel active">
+                    <div class="empty-state-msg">
+                        <p class="main-msg">現在アプリからの予約はございません。</p>
+                        <p class="sub-msg">ご予約が表示されない場合は画面リロードをお試しください。<br>下方向にスワイプにてご利用いただけます。</p>
+                        <p class="epark-hint">※EPARKサイトでの予約は、<a href="#">EPARKのマイページ</a>にてご確認ください。</p>
+                    </div>
+                </div>
+
+                <div id="sub-panel-reserve-history" class="sub-tab-panel">
+                    <div class="history-list-container">
+                        <!-- History Card 1 -->
+                        <div class="history-card yellow-tint">
+                            <div class="timestamp">2026/05/27 18:02</div>
+                            <h2>若松大鳥居店</h2>
+                            <div class="hours-details">
+                                <p>平日営業時間：17:00 - 23:00</p>
+                                <p>平日最終入店時間：22:00</p>
+                                <p style="margin-top:5px;">休日営業時間：11:00 - 23:00</p>
+                                <p>休日最終入店時間：22:00</p>
+                                <p class="special-hours-lbl">特別営業時間：</p>
+                                <p>【8/8〜8/9】11:00 - 23:00 最終入店22:00</p>
+                                <p>【8/10】17:00 - 23:00 最終入店22:00</p>
+                                <p>【8/11〜8/16】11:00 - 23:00 最終入店22:00</p>
+                            </div>
+                            <div class="closed-alert-bar">ただいま営業時間外です。</div>
+                            <div class="card-action-row">
+                                <button class="btn-disabled" disabled>順番待ち受付</button>
+                                <button class="btn-action-red">優先案内予約</button>
+                            </div>
+                        </div>
+
+                        <!-- History Card 2 -->
+                        <div class="history-card">
+                            <div class="timestamp">2026/04/10 21:09</div>
+                            <h2>若松大鳥居店</h2>
+                            <div class="hours-details">
+                                <p>平日営業時間：17:00 - 23:00</p>
+                                <p>平日最終入店時間：22:00</p>
+                                <p style="margin-top:5px;">休日営業時間：11:00 - 23:00</p>
+                                <p>休日最終入店時間：22:00</p>
+                            </div>
+                            <div class="card-action-row">
+                                <button class="btn-disabled" disabled>順番待ち受付</button>
+                                <button class="btn-action-red">優先案内予約</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STORE SEARCH TAB -->
+            <section id="tab-search" class="tab-panel">
+                <div class="search-sticky-header">
+                    <div class="search-input-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="店舗名・住所・都道府県から検索">
+                    </div>
+                </div>
+
+                <!-- Sub Tab Content Map vs List -->
+                <div id="sub-panel-search-map" class="sub-tab-panel active">
+                    <div class="mock-map-container">
+                        <!-- Floating Location Lock Button -->
+                        <button class="map-floating-btn">近くのお店を表示</button>
+                        
+                        <!-- Rich Map SVG Mock -->
+                        <svg class="map-svg" viewBox="0 0 400 500">
+                            <rect width="400" height="500" fill="#AADAFF" />
+                            <!-- Landmass segment -->
+                            <path d="M 0,150 Q 150,180 250,120 T 400,200 L 400,500 L 0,500 Z" fill="#D2F1D2" stroke="#AAD0AA" stroke-width="2" />
+                            <!-- Road Networks -->
+                            <path d="M 50,500 L 220,130" stroke="#FFF" stroke-width="6" fill="none" />
+                            <path d="M 50,500 L 220,130" stroke="#DDD" stroke-width="4" fill="none" />
+                            <path d="M 0,350 Q 200,320 400,410" stroke="#FFF" stroke-width="8" fill="none" />
+                            <path d="M 0,350 Q 200,320 400,410" stroke="#EAA" stroke-width="4" fill="none" />
+                            
+                            <!-- City labels -->
+                            <text x="280" y="240" font-size="16" fill="#444" font-weight="bold">北九州市</text>
+                            <text x="130" y="220" font-size="11" fill="#666">水巻町</text>
+                            <text x="80" y="270" font-size="11" fill="#666">宗像市</text>
+                            
+                            <!-- Map Pins (Image 14 replica) -->
+                            <!-- Pin 1 -->
+                            <g class="map-pin" transform="translate(180, 210)">
+                                <path d="M0,0 C-5,-10 -10,-12 -10,-20 C-10,-26 -5,-30 0,-30 C5,-30 10,-26 10,-20 C10,-12 5,-10 0,0 Z" fill="#E53935" />
+                                <circle cx="0" cy="-20" r="4" fill="#FFF" />
+                            </g>
+                            <!-- Pin 2 -->
+                            <g class="map-pin" transform="translate(210, 230)">
+                                <path d="M0,0 C-5,-10 -10,-12 -10,-20 C-10,-26 -5,-30 0,-30 C5,-30 10,-26 10,-20 C10,-12 5,-10 0,0 Z" fill="#E53935" />
+                                <circle cx="0" cy="-20" r="4" fill="#FFF" />
+                            </g>
+                            <!-- Pin 3 -->
+                            <g class="map-pin" transform="translate(235, 220)">
+                                <path d="M0,0 C-5,-10 -10,-12 -10,-20 C-10,-26 -5,-30 0,-30 C5,-30 10,-26 10,-20 C10,-12 5,-10 0,0 Z" fill="#E53935" />
+                                <circle cx="0" cy="-20" r="4" fill="#FFF" />
+                            </g>
+                            <!-- Pin 4 -->
+                            <g class="map-pin" transform="translate(360, 160)">
+                                <path d="M0,0 C-5,-10 -10,-12 -10,-20 C-10,-26 -5,-30 0,-30 C5,-30 10,-26 10,-20 C10,-12 5,-10 0,0 Z" fill="#E53935" />
+                                <circle cx="0" cy="-20" r="4" fill="#FFF" />
+                            </g>
+                            <!-- Current position indicator pulse -->
+                            <circle cx="205" cy="215" r="7" fill="#1E88E5" stroke="#FFF" stroke-width="2" />
+                        </svg>
+                        
+                        <div class="brand-attribution">Google Maps</div>
+                    </div>
+                </div>
+
+                <div id="sub-panel-search-list" class="sub-tab-panel">
+                    <div class="store-search-list-view">
+                        <!-- Store Card 1 -->
+                        <div class="list-store-card">
+                            <div class="card-meta">
+                                <span class="distance-badge">1.4 <small>km</small></span>
+                            </div>
+                            <div class="card-main-body">
+                                <h2>若松大鳥居店</h2>
+                                <p class="hours-line">平日営業時間：17:00 - 23:00</p>
+                                <p class="hours-line">平日最終入店時間：22:00</p>
+                                <p class="hours-line" style="margin-top:4px;">休日営業時間：11:00 - 23:00</p>
+                                <p class="hours-line">休日最終入店時間：22:00</p>
+                                <p class="special-tag">【8/8〜8/9】11:00 - 23:00 最終入店22:00 ...</p>
+                            </div>
+                            <div class="card-action-row">
+                                <button class="btn-disabled" disabled>順番待ち受付</button>
+                                <button class="btn-action-red">優先案内予約</button>
+                            </div>
+                        </div>
+
+                        <!-- Store Card 2 -->
+                        <div class="list-store-card">
+                            <div class="card-meta">
+                                <span class="distance-badge">843.5 <small>km</small></span>
+                            </div>
+                            <div class="card-main-body">
+                                <h2>中目黒店</h2>
+                                <p class="hours-line">営業時間：11:00 - 23:00</p>
+                                <p class="hours-line">最終入店時間：22:00</p>
+                            </div>
+                            <div class="card-action-row">
+                                <button class="btn-disabled" disabled>順番待ち受付</button>
+                                <button class="btn-action-red">優先案内予約</button>
+                            </div>
+                        </div>
+
+                        <!-- Store Card 3 -->
+                        <div class="list-store-card">
+                            <div class="card-meta">
+                                <span class="distance-badge">844.7 <small>km</small></span>
+                            </div>
+                            <div class="card-main-body">
+                                <h2>新宿西口大ガード店</h2>
+                                <p class="hours-line">平日営業時間：10:00 - 25:00 / 最終入店 24:00</p>
+                                <p class="hours-line">金曜日/祝前日営業時間：10:00 - 5:00 / 最終入店 3:00</p>
+                            </div>
+                            <div class="card-action-row">
+                                <button class="btn-disabled" disabled>順番待ち受付</button>
+                                <button class="btn-action-red">優先案内予約</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- APP BOTTOM GLOBAL FIXED NAVIGATION TAB BAR -->
+        <nav class="app-navigation">
+            <div class="nav-tab-btn active" onclick="switchTab('home')">
+                <span class="icon">🏠</span>
+                <span class="lbl">ホーム</span>
+            </div>
+            <div class="nav-tab-btn" onclick="switchTab('coupon')">
+                <span class="icon">🎫</span>
+                <span class="lbl">クーポン</span>
+            </div>
+            
+            <!-- FLOATING CENTRAL POLICE SHIELD BUTTON -->
+            <div class="nav-tab-btn police-badge-center-glow" onclick="switchTab('police')">
+                <div class="shield-badge-wrapper">
+                    <svg viewBox="0 0 60 60" class="shield-svg-graphic">
+                        <path d="M30,2 L5,12 L5,28 C5,45 20,55 30,58 C40,55 55,45 55,28 L55,12 Z" fill="#D4AF37" stroke="#FFF" stroke-width="2"/>
+                        <!-- Inner details -->
+                        <path d="M30,6 L9,15 L9,28 C9,42 22,51 30,54 C38,51 51,42 51,28 L51,15 Z" fill="#A61D24" />
+                        <!-- Core Star symbol representing Police status -->
+                        <polygon points="30,15 34,24 44,24 36,30 39,40 30,34 21,40 24,30 16,24 26,24" fill="#D4AF37" />
+                    </svg>
+                    <div class="badge-overlay-text">ポリス手帳</div>
+                </div>
+            </div>
+
+            <div class="nav-tab-btn" onclick="switchTab('reserve')">
+                <span class="icon">📅</span>
+                <span class="lbl">予約状況</span>
+            </div>
+            <div class="nav-tab-btn" onclick="switchTab('search')">
+                <span class="icon">🏪</span>
+                <span class="lbl">店舗検索</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
